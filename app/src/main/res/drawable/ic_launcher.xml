@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ícone simples: robô SSL visto de cima (círculo com a frente cortada) + seta -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#0D1117" android:pathData="M0,0h108v108h-108z" />
+    <path
+        android:fillColor="#1F6FEB"
+        android:pathData="M35,28.3 L73,28.3 A32,32 0 1 1 35,28.3 Z" />
+    <path
+        android:fillColor="#E6EDF3"
+        android:pathData="M54,34 L68,54 L59,54 L59,66 L49,66 L49,54 L40,54 Z" />
+</vector>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>RobôCIn · controle</title>
+  <link rel="stylesheet" href="lite.css">
+</head>
+<body>
+  <header class="top">
+    <button id="btnBack" class="icon" type="button" aria-label="Lista de robôs">☰</button>
+    <div class="title">
+      <b id="title">Escolha o robô</b>
+      <small id="subtitle">conectando…</small>
+    </div>
+    <span id="pad" class="pad off" title="Controle">🎮</span>
+    <span id="pill" class="pill idle">—</span>
+    <button id="btnFs" class="icon" type="button" aria-label="Tela cheia">⛶</button>
+    <button id="btnGear" class="icon" type="button" aria-label="Ajustes">⚙</button>
+  </header>
+
+  <div id="banners"></div>
+
+  <!-- tela 1: escolher robô -->
+  <main id="viewPick" class="view">
+    <div id="robotGrid" class="grid"></div>
+    <p class="hint">Toque num robô · no controle: <b>direcional</b> escolhe, <b>A</b> confirma</p>
+    <p id="pickHint" class="hint warn"></p>
+  </main>
+
+  <!-- tela 2: dirigir -->
+  <main id="viewDrive" class="view hidden">
+    <div class="stats">
+      <span id="sOnline">—</span>
+      <span id="sBat">🔋 —</span>
+      <span id="sCap">⚡ —</span>
+      <span id="sBall">● —</span>
+      <span id="sAmp">A —</span>
+      <span id="sSpeed">vel —</span>
+    </div>
+
+    <div class="pads">
+      <div id="stickMove" class="stick"><span class="lbl">MOVER</span><i class="knob"></i></div>
+
+      <div class="center">
+        <div class="actions">
+          <button type="button" class="act" data-act="charge"><b>⚡</b>Carga<kbd>RB</kbd></button>
+          <button type="button" class="act" data-act="dribbler"><b>🌀</b>Dribbler<kbd>X</kbd></button>
+          <button type="button" class="act kick" data-act="front"><b>→</b>Chute<kbd>A</kbd></button>
+          <button type="button" class="act kick" data-act="chip"><b>↗</b>Chip<kbd>Y</kbd></button>
+        </div>
+        <button id="btnStop" type="button" class="stop">PARAR <kbd>B</kbd></button>
+        <div class="readout">
+          <span>cmd <b id="rCmd">0 · 0 · 0</b></span>
+          <span>real <b id="rReal">—</b></span>
+          <span>máx <b id="rMax">—</b></span>
+        </div>
+      </div>
+
+      <div id="stickRot" class="stick x"><span class="lbl">GIRAR</span><span class="arrows">↺ ↻</span><i class="knob"></i></div>
+    </div>
+  </main>
+
+  <!-- ajustes (gaveta) -->
+  <aside id="sheet" class="sheet hidden">
+    <h3>Ajustes</h3>
+    <label><span>Vel. linear máx.</span><input id="pLin" type="range" min="0.1" max="3" step="0.1"><b id="vLin"></b></label>
+    <label><span>Rotação máx.</span><input id="pRot" type="range" min="0.5" max="10" step="0.5"><b id="vRot"></b></label>
+    <label><span>Força do chute</span><input id="pKick" type="range" min="1" max="7" step="0.5"><b id="vKick"></b></label>
+    <label><span>Zona morta do controle</span><input id="pDead" type="range" min="0.04" max="0.3" step="0.01"><b id="vDead"></b></label>
+    <form id="unlockForm" class="unlock hidden">
+      <input id="pwd" type="password" placeholder="Senha do time" autocomplete="current-password">
+      <button type="submit">Desbloquear</button>
+      <span id="pwdErr"></span>
+    </form>
+    <table class="map">
+      <tr><td>Analógico esq.</td><td>mover</td><td>Analógico dir.</td><td>girar</td></tr>
+      <tr><td>A</td><td>chute</td><td>Y</td><td>chip</td></tr>
+      <tr><td>X</td><td>dribbler</td><td>RB</td><td>carga</td></tr>
+      <tr><td>B</td><td>PARAR</td><td>LB (segurar)</td><td>modo lento</td></tr>
+      <tr><td>↑ / ↓</td><td>vel. máx.</td><td>← / →</td><td>trocar robô</td></tr>
+      <tr><td>Start</td><td>lista</td><td>Select</td><td>ajustes</td></tr>
+    </table>
+    <p id="padInfo" class="hint"></p>
+    <p id="netInfo" class="hint hidden"></p>
+    <p id="appVersion" class="hint"></p>
+    <a class="full" href="/">Abrir painel completo ›</a>
+  </aside>
+
+  <script src="lite.js"></script>
+</body>
+</html>
